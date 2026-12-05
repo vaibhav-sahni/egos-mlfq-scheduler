@@ -1,6 +1,6 @@
 DESIGN.md
 
-SimpleOS (MLFQ + shell utilities) — Design Document
+SimpleOS (MLFQ + shell utilities): Design Document
 
 Group ID: 6
 Members and contributions:
@@ -8,10 +8,10 @@ Members and contributions:
 - Member B: Pramag Basantia
 
 Contributions:
+- Vaibhav: MLFQ scheduler; contributed to grep/wcl
 - Pramag: grep/wcl
-- Vaibhav: MLFQ
 
-Github Link: https://github.com/vaibhav-sahni/egos-assignment
+Github Link: https://github.com/vaibhav-sahni/egos-mlfq-scheduler
 1. Overview
 
 This document describes the changes made to the EGOS-2000 repository in order to
@@ -22,15 +22,15 @@ contracts, data layout, and edge cases.
 
 2. High-level changes (files edited/added)
 
-- apps/user/grep.c  — Minimal grep using EGOS syscalls (dir_lookup, file_read).
-- apps/user/wcl.c   — Minimal wc -l (counts newlines) using EGOS syscalls.
-- grass/process.h   — Extended process control block with lifecycle and MLFQ
+- apps/user/grep.c : Minimal grep using EGOS syscalls (dir_lookup, file_read).
+- apps/user/wcl.c  : Minimal wc -l (counts newlines) using EGOS syscalls.
+- grass/process.h  : Extended process control block with lifecycle and MLFQ
                      fields; detailed comments added.
-- grass/process.c   — Implemented/annotated MLFQ helpers: proc_alloc,
+- grass/process.c  : Implemented/annotated MLFQ helpers: proc_alloc,
                      proc_free, mlfq_update_level, mlfq_reset_level, proc_sleep.
-- grass/kernel.c    — Kernel interrupt & scheduler hooks annotated; proc_yield
+- grass/kernel.c   : Kernel interrupt & scheduler hooks annotated; proc_yield
                      selects next process according to MLFQ rules.
-- DESIGN.md         — This document (usage and testing instructions below).
+- DESIGN.md        : This document (usage and testing instructions below).
 
 3. MLFQ design and mapping to code
 
@@ -45,8 +45,8 @@ Rules implemented (as per assignment spec):
 
 Code mapping:
 - struct process (grass/process.h): fields added
-  - mlfq_level, mlfq_runtime — capture MLFQ state and runtime at the level.
-  - cpu_time, timer_interrupts, create_time, first_scheduled, last_scheduled —
+  - mlfq_level, mlfq_runtime: capture MLFQ state and runtime at the level.
+  - cpu_time, timer_interrupts, create_time, first_scheduled, last_scheduled : 
     lifecycle counters used to print statistics on process termination.
 - proc_alloc (grass/process.c): initializes lifecycle and MLFQ fields.
 - mlfq_update_level (grass/process.c): increments cpu_time and mlfq_runtime and
@@ -88,7 +88,7 @@ wcl
 
 Build:
 ```
-make -C /home/vaibhavsahni/egos/egos-2000
+make -C egos-2000
 ```
 Run in QEMU:
 ```
